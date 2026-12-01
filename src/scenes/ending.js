@@ -17,7 +17,7 @@
     tilt: -0.08,                        // 카드 기울기 (라디안, 약 −4.6°)
     captionW: 0.84, captionY: 0.745,    // 「이제 진짜 옹기를 보러 가요!」 안내
   };
-  const AGAIN_SCENE = 'stage1-knead';   // 「다시 만들기」
+  const AGAIN_SCENE = 'loading';        // 「다시 만들기」 (2026-12-01 사용자 요청) 로딩 화면 뒤 1단계로 (start.js 가 등록). 이전: 'stage1-knead'
   const HOME_SCENE = 'start';           // 「처음으로」 (시작 화면은 곧 만들 예정 — 지금은 빈 틀)
 
   const st = { tex: null, t: 0, buttons: [], press: null };

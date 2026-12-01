@@ -520,7 +520,8 @@
         // if (a > 0.05) { pill(ctx, ui.text(M[0]), H * 0.828, u * 0.052, u * 0.8); pill(ctx, ui.text(M[1], { weight: 400 }), H * 0.866, u * 0.034, u * 0.84); }
         // (2026-11-25 사용자 요청) 작은 알약 두 개 → 다른 단계 설명문과 같은 상자 하나·같은 글자 크기 (길면 줄바꿈).
         // 아랫변 = 아래 버튼 윗변보다 0.03u 위 (버튼 높이 = 폭 0.333u ÷ 3)
-        if (a > 0.05) Work.drawNote(ctx, `${M[0]} ${M[1]}`, Work.bottomLayout(ctx).yBtn - u * (0.333 / 6 + 0.03), { anchor: 'bottom', alpha: a });
+        if (a > 0.05) Work.drawNote(ctx, `${M[0]}\n${M[1]}`,   // (2026-12-01 사용자 요청) 제목과 설명을 두 줄로 나눈다
+           Work.bottomLayout(ctx).yBtn - u * (0.333 / 6 + 0.03), { anchor: 'bottom', alpha: a });
         if (st.result === 'good' && st.phase === 'done') {          // 반짝이
           for (let i = 0; i < 7; i++) {
             const ph = st.t * 2.2 + i * 1.7, tw = Math.max(0, Math.sin(ph)), ang = i * 0.9 + 0.5;

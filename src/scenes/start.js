@@ -103,7 +103,7 @@
   const closeBtn = (ctx) => { const p = detailCard(ctx), u = frameU(ctx); return { id: 'close', x: ctx.W / 2, y: p.y + p.h + u * 0.1, w: 0.4 * u, h: 0.1 * u }; };
 
   /* ---------------- 장면 ---------------- */
-  Scenes.register('start', {
+  const START_SCENE = {
     enter(ctx, data) {
       Object.assign(st, { mode: 'home', t: 0, vel: 0, drag: false, open: 0, openTarget: 0, press: null, hit: null, loadT: 0 });
       st.pos = st.target = clamp(Math.round(st.pos), 0, CARDS.length - 1);
@@ -196,7 +196,13 @@
     cancel(ctx) { st.drag = false; st.press = null; if (st.mode === 'home') st.target = clamp(Math.round(st.pos), 0, CARDS.length - 1); },
 
     exit(ctx) { return ctx.pot_main.toData(); },
-  });
+  };
+  Scenes.register('start', START_SCENE);
+  // (2026-12-01 사용자 요청) 「loading」: 로딩 화면(흙을 준비하고 있어요…)으로 바로 들어가는 장면 — 끝나면 1단계로.
+  // 「처음부터 다시」(일시정지) · 「다시 만들기」(마무리 화면)가 시작 화면을 거치지 않고 여기로 온다
+  Scenes.register('loading', Object.assign({}, START_SCENE, {
+    enter(ctx, data) { START_SCENE.enter(ctx, data); st.mode = 'loading'; st.loadT = 0; },
+  }));
 
   /* ---------------- 배경 · 오류 상태 ---------------- */
   const BG_URL = './assets/backgrounds/background.png';
@@ -229,7 +235,7 @@
 
     // 위쪽: 알약(왼쪽) + 제목 로고(옹기종기 공방 · 부제 · 인장이 한 장)
     pic(ctx, IMG.pill, cx - 0.5 * u + 0.056 * u + 0.18 * u, H * 0.054, 0.36 * u);
-    pic(ctx, IMG.title, cx, H * 0.19, 0.76 * u);
+    pic(ctx, IMG.title, cx, H * 0.17, 1.04 * u);   // (2026-12-01 사용자 요청) 제목 키움: 0.76u → 1.04u (참고 이미지: 글자 폭이 화면 폭의 약 65%), 커진 만큼 위로
 
     // 카드 (멀리 있는 것부터 그려 가운데가 맨 위). 펼쳐진 카드는 자세히 보기에서 따로 그린다
     const order = CARDS.map((_, i) => i).sort((a, b) => Math.abs(b - st.pos) - Math.abs(a - st.pos));
