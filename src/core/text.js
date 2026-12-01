@@ -71,13 +71,16 @@ const TextTex = (() => {
     const h = Math.ceil(fontSize * 1.25) + pad * 2;
     const fits = (s) => (Math.ceil(measureCtx.measureText(s).width) + pad * 2) / h <= maxAspect;
     const out = [];
-    let cur = '';
-    for (const word of text.split(' ')) {
-      const cand = cur ? `${cur} ${word}` : word;
-      if (!cur || fits(cand)) cur = cand;
-      else { out.push(cur); cur = word; }
+    // (2026-12-01) 글에 '\n' 이 있으면 거기서 반드시 줄을 바꾼다 (각 줄 안에서는 전처럼 띄어쓰기로 알아서 줄바꿈)
+    for (const para of text.split('\n')) {
+      let cur = '';
+      for (const word of para.split(' ')) {
+        const cand = cur ? `${cur} ${word}` : word;
+        if (!cur || fits(cand)) cur = cand;
+        else { out.push(cur); cur = word; }
+      }
+      if (cur) out.push(cur);
     }
-    if (cur) out.push(cur);
     return out;
   }
 
