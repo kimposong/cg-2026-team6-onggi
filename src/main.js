@@ -50,7 +50,8 @@
 
   const perf = { acc: 0, count: 0, shown: '' };
   // (2026-11-25) 빌드 번호 — index.html 의 script ?v= 번호와 같게 올린다. 화면 맨 위 가운데에 보여 휴대폰에 새 코드가 들어왔는지 확인할 수 있다
-  const BUILD = 'v41';
+  const BUILD = 'v43';
+  const SHOW_PERF = false;                          // (2026-12-01) true 면 화면 위에 빌드 번호·프레임 시간을 보인다
 
   /* ---------- 화면 크기 ---------- */
   function resize() {
@@ -111,7 +112,8 @@
     // 프레임 시간 (성능 측정, 12주차 기준 16.7ms 이하) — 모든 화면 공통
     // (2026-11-25) 오른쪽 위는 일시정지 버튼 자리라 왼쪽 위로 옮김
     // → (2026-11-25) 왼쪽 위는 시작 화면 「처음으로」 버튼·표찰 자리라 위쪽 가운데로
-    ctx.ui.drawText(ctx.ui.dynText('ms', `${BUILD} · ${perf.shown}`), ctx.W / 2, ctx.s * 0.03, ctx.s * 0.03, 'center', Infinity, [1, 1, 1, 0.5]);
+    // (2026-12-01 사용자 요청) 시연·촬영용으로 화면 위 「v41 · ms/frame」 글자를 숨김. 성능을 다시 재려면 SHOW_PERF 를 true 로
+    if (SHOW_PERF) ctx.ui.drawText(ctx.ui.dynText('ms', `${BUILD} · ${perf.shown}`), ctx.W / 2, ctx.s * 0.03, ctx.s * 0.03, 'center', Infinity, [1, 1, 1, 0.5]);
 
     requestAnimationFrame(frame);
   }
